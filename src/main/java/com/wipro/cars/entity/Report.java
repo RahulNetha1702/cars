@@ -2,12 +2,31 @@ package com.wipro.cars.entity;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "incident_reports")
 public class Report {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int reportId;
     private int incidentId;
     private Integer reportingOfficerId;
+    @Column(nullable = false)
     private LocalDate reportDate;
+
+    @Column(nullable = false, length = 2000)
     private String reportDetails;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
     private ReportStatus status;
 
     public Report() {

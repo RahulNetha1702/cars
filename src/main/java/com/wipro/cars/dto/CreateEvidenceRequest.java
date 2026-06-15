@@ -1,0 +1,9 @@
+package com.wipro.cars.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record CreateEvidenceRequest(
+        @NotBlank @Size(max = 1000) String description,
+        @NotBlank @Size(max = 255) String locationFound) {
+}

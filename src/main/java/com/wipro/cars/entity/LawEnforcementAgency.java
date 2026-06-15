@@ -3,11 +3,23 @@ package com.wipro.cars.entity;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+@Entity
+@Table(name = "law_enforcement_agencies")
 public class LawEnforcementAgency {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int agencyId;
     private String agencyName;
     private String jurisdiction;
     private String contactInformation;
+    @Transient
     private List<Officer> officers = new ArrayList<>();
 
     public LawEnforcementAgency() {

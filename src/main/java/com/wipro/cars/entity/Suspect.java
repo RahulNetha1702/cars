@@ -2,7 +2,17 @@ package com.wipro.cars.entity;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "suspects")
 public class Suspect {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int suspectId;
     private String firstName;
     private String lastName;

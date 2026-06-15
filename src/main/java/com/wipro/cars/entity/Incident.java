@@ -3,14 +3,39 @@ package com.wipro.cars.entity;
 import java.time.LocalDate;
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "incidents")
 public class Incident {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int incidentId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 40)
     private IncidentType incidentType;
+
+    @Column(nullable = false)
     private LocalDate incidentDate;
+
     private double latitude;
     private double longitude;
+
+    @Column(nullable = false, length = 1000)
     private String description;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 40)
     private IncidentStatus status;
+
     private Integer victimId;
     private Integer suspectId;
     private Integer officerId;
